@@ -58,17 +58,6 @@ public class EnemyMove : MonoBehaviour
                 transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
             }
         }
-
-        if (Player != null)
-        {
-            if (Player.transform.position.x > transform.position.x)
-            {
-
-            }
-            else
-            {
-            }
-        }
     }
 
     private void OnDrawGizmos()
