@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyMove : MonoBehaviour
+public class Enemy : MonoBehaviour
 {
     public Transform startPoint;
     public Transform finishPoint;
@@ -24,20 +24,6 @@ public class EnemyMove : MonoBehaviour
         {
             collision.GetComponent<Health>().TakeDamage(damage);
             nextDamageTime = Time.time + DamageRate;
-
-            if (Player != null)
-            {
-                if (Player.transform.position.x > transform.position.x)
-                {
-                    transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-                    targetPos = finishPoint.position;
-                }
-                else
-                {
-                    transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-                    targetPos = startPoint.position;
-                }
-            }
         }
     }
 
@@ -56,6 +42,33 @@ public class EnemyMove : MonoBehaviour
             {
                 targetPos = finishPoint.position;
                 transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+            }
+        }
+
+        if (EnemyZone.instance != null)
+        {
+            if (EnemyZone.instance.TriggerZone == true)
+            {
+                targetPos = Player.transform.position;
+                if (Player.transform.position.x > transform.position.x)
+                {
+                    transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+                }
+                else
+                {
+                    transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+                }
+            }
+            else
+            {
+                if (transform.localScale.x > 0)
+                {
+                    targetPos = startPoint.position;
+                }
+                else
+                {
+                    targetPos = finishPoint.position;
+                }
             }
         }
     }
